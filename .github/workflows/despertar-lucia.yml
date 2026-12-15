@@ -1,6 +1,6 @@
 name: Despertar Lucia
 
-# Lun a vie, antes de las 8 (Argentina). Despierta lucia-fs; desde ahí la app se mantiene sola hasta las 19
+# Lun a vie, antes de las 8 (Argentina). Despierta Lucia (lucia-fs.com, servicio lucia-dev); desde ahí la app se mantiene sola hasta las 19
 # (auto-ping interno, v89) y después Render la duerme. Repo público: GitHub Actions no consume minutos.
 #
 # GitHub puede demorar los cron 10-30 min en horas pico: por eso hay dos intentos (07:35 y 07:50) y cada uno
@@ -20,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Despertar lucia-fs
+      - name: Despertar Lucia
         run: |
-          URL="https://lucia-dev.onrender.com/health"
+          URL="https://lucia-fs.com/health"   # dominio propio; -L sigue la redireccion a lucia-dev.onrender.com
           for i in 1 2 3 4 5 6; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" -H "User-Agent: Lucia-Despertador" --max-time 40 "$URL" || echo 000)
+            code=$(curl -sL -o /dev/null -w "%{http_code}" -H "User-Agent: Lucia-Despertador" --max-time 40 "$URL" || echo 000)
             echo "Intento $i: HTTP $code"
             if [ "$code" = "200" ]; then echo "✓ Lucia despierta ($(date -u))"; exit 0; fi
             sleep 15
