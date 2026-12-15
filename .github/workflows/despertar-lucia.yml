@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Despertar lucia-fs
         run: |
-          URL="https://lucia-fs.onrender.com/health"
+          URL="https://lucia-dev.onrender.com/health"
           for i in 1 2 3 4 5 6; do
             code=$(curl -s -o /dev/null -w "%{http_code}" -H "User-Agent: Lucia-Despertador" --max-time 40 "$URL" || echo 000)
             echo "Intento $i: HTTP $code"
